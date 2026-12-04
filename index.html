@@ -1,73 +1,124 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="lv">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Asistīvo tehnoloģiju katalogs</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Asistīvo tehnoloģiju katalogs mācību atbalstam" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" />
+    <title>Asistīvo tehnoloģiju katalogs | VIAA</title>
+    <link rel="icon" href="./favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="stylesheet" href="./assets/styles-D7ugMcDj.css" />
+    <style>
+      @media (max-width: 639px) {
+        #catalog-filter-grid { grid-template-columns: minmax(0, 1fr) !important; }
+        #acquisition-filter-wrap { display: block !important; visibility: visible !important; opacity: 1 !important; }
+      }
+    </style>
+    <script type="module" src="./assets/catalog-app.js?v=12"></script>
+  </head>
+  <body>
+    <div class="min-h-screen bg-background">
+      <header id="kataloga-sakums" tabindex="-1">
+        <div class="bg-white">
+          <div class="mx-auto max-w-6xl px-4" style="padding-top: 7.4px; padding-bottom: 7.4px">
+            <div role="img" aria-label="Eiropas Savienības, Nacionālā attīstības plāna, Izglītības un zinātnes ministrijas un VIAA logotipi" style="position: relative; display: block; overflow: hidden; width: min(100%, 340px); aspect-ratio: 1418 / 286">
+              <img src="./assets/images/atbalsta-programmas-logotipi.png" alt="" width="1576" height="409" style="position: absolute; display: block; left: -6.135%; top: -22.727%; width: 111.142%; height: auto; max-width: none" />
+            </div>
+          </div>
+        </div>
+        <div class="bg-primary text-primary-foreground">
+          <div class="mx-auto max-w-6xl px-4 py-10" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 24px">
+            <div style="min-width: 0">
+              <h1 class="text-3xl font-semibold sm:text-4xl">Asistīvo tehnoloģiju katalogs</h1>
+              <p class="mt-3 max-w-3xl text-base text-primary-foreground/90">Atrodi tehnoloģijas un resursus, kas var palīdzēt mazināt grūtības mācību procesā.</p>
+            </div>
+            <nav aria-label="Galvenā navigācija" class="text-sm">
+              <ul class="flex flex-wrap gap-4">
+                <li><a class="underline underline-offset-4 hover:no-underline" href="#par-katalogu">Par katalogu</a></li>
+                <li><a class="underline underline-offset-4 hover:no-underline" href="#rezultati">Risinājumi</a></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </header>
 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      background: #f5f7fb;
-      color: #1f2937;
-    }
+      <main class="mx-auto max-w-6xl px-4 py-8">
+        <section id="par-katalogu" class="max-w-3xl">
+          <h2 class="sr-only">Par katalogu</h2>
+          <p class="text-sm leading-relaxed text-muted-foreground"><strong>Asistīvo tehnoloģiju katalogs ir izstrādāts ERAF projekta “Asistīvās tehnoloģijas mācību atbalstam” (projekta Nr. 4.2.1.2/1/25/I/001) ietvaros.</strong> Katalogs paredzēts pedagogiem, atbalsta speciālistiem, vecākiem un citiem interesentiem, lai iepazītu asistīvo tehnoloģiju un citu atbalsta risinājumu iespējas mācību procesā. Izmantojot filtrus, risinājumus iespējams atlasīt pēc AT atbalstāmās prasmes, vajadzības vai resursu veida.</p>
+          <div class="mt-4 rounded-md border border-border bg-secondary p-4 text-sm text-secondary-foreground">
+            <p><strong>Katalogā sniegtajai informācijai ir informatīvs raksturs.</strong> Katalogs nav paredzēts izglītojamā individuālo vajadzību izvērtēšanai, diagnostikai vai asistīvo tehnoloģiju piešķiršanai. Risinājuma piemērotība izvērtējama individuāli, ņemot vērā konkrētā izglītojamā vajadzības, mācību vidi un risinājuma izmantošanas mērķi.</p>
+            <p class="mt-3">Katalogā minētie konkrētie produkti, ražotāji un piegādātāji norādīti informatīvos nolūkos, lai sniegtu piemērus par risinājumu pieejamību. To iekļaušana katalogā nav uzskatāma par VIAA ieteikumu, apstiprinājumu vai priekšrocības piešķiršanu konkrētam produktam, ražotājam vai piegādātājam.</p>
+          </div>
+        </section>
 
-    header {
-      background: white;
-      padding: 32px 24px;
-      text-align: center;
-      border-bottom: 1px solid #e5e7eb;
-    }
+        <section aria-label="Filtri" class="mt-8 rounded-md border border-border bg-card p-4">
+          <div id="catalog-filter-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div>
+              <label for="f-skill" class="mb-1 block text-sm font-medium text-foreground">AT atbalstāmā prasme</label>
+              <select id="f-skill" class="min-h-11 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                <option value="all">Visas prasmes</option>
+                <option value="lasisana">Lasīšana</option><option value="rakstisana">Rakstīšana</option><option value="matematika">Matemātika</option><option value="komunikacija">Komunikācija</option><option value="organizesana">Uzmanība, atmiņa un organizēšana</option><option value="vide">Piekļuve videi un tehnoloģijām</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-need" class="mb-1 block text-sm font-medium text-foreground">Es meklēju</label>
+              <select id="f-need" class="min-h-11 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                <option value="all">Visus risinājumus</option>
+                <option value="tts">Teksta priekšā lasīšanu</option><option value="vizualaPielagosana">Teksta vizuālu pielāgošanu</option><option value="ocr">Drukāta teksta digitalizēšanu</option><option value="stt">Runas pārvēršanu tekstā</option><option value="rakstisanaAtbalsts">Atbalstu rakstīšanai un pareizrakstībai</option><option value="organizesanaAtbalsts">Atbalstu darba organizēšanai</option><option value="simboli">Simbolus un vizuālo atbalstu</option><option value="aac">Alternatīvu saziņas veidu</option><option value="ierices Vadiba">Pielāgotu ierīces vadību</option><option value="matematikaAtbalsts">Atbalstu matemātikas uzdevumiem</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-type" class="mb-1 block text-sm font-medium text-foreground">Resursa veids</label>
+              <select id="f-type" class="min-h-11 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                <option value="all">Visi resursi</option>
+                <option value="ierice">Ierīce</option><option value="programmatura">Programmatūra vai lietotne</option><option value="iebuveta">Iebūvēta piekļūstamības funkcija</option><option value="bezmaksas">Bezmaksas digitālais rīks</option><option value="metodiskais">Metodiskais materiāls vai pamācība</option><option value="materials">Mācību materiāls</option><option value="piederums">Pielāgots piederums</option><option value="atFonds">AT Fonds (Projekta numurs 4.2.1.2/1/25/I/001, sadarbības partneriem)</option><option value="citsValstsAtbalsts">Citu valsts atbalsta sistēmu resurss (VTPC, LNB, LNS)</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-level" class="mb-1 block text-sm font-medium text-foreground">Tehnoloģiju līmenis</label>
+              <select id="f-level" class="min-h-11 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                <option value="all">Visi tehnoloģiju līmeņi</option>
+                <option value="augsts">Augsts līmenis</option><option value="videjs">Vidējs līmenis</option><option value="zems">Zems līmenis</option>
+              </select>
+            </div>
+            <div id="acquisition-filter-wrap">
+              <label for="f-acquisition-options" class="mb-1 block text-sm font-medium text-foreground">Iegūšanas iespējas</label>
+              <select id="f-acquisition-options" class="min-h-11 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                <option value="all">Visas iegūšanas iespējas</option>
+                <option value="bezmaksas">Bezmaksas</option><option value="dalejiBezmaksas">Daļēji bezmaksas</option><option value="zemuIzmaksu">Zemu izmaksu</option><option value="maksas">Maksas</option><option value="projektaIetvaros">Projekta ietvaros</option><option value="cits">Cits</option>
+              </select>
+            </div>
+          </div>
+          <div class="mt-4 grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+            <div>
+              <label for="f-query" class="mb-1 block text-sm font-medium text-foreground">Meklēt pēc nosaukuma</label>
+              <input id="f-query" type="search" placeholder="piemēram, „lasīšana”" class="min-h-11 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" />
+            </div>
+            <button id="clear-filters" type="button" class="inline-flex min-h-11 items-center justify-center rounded-md border border-primary px-4 text-sm font-medium text-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">Notīrīt filtrus</button>
+          </div>
+        </section>
 
-    .logo {
-      max-width: 200px;
-      width: 100%;
-      height: auto;
-      margin-bottom: 24px;
-    }
+        <section id="rezultati" class="mt-8">
+          <h2 id="result-count" class="text-lg font-semibold text-foreground" aria-live="polite">Ielādē katalogu…</h2>
+          <p id="catalog-status" class="mt-4 rounded-md border border-border bg-card p-6 text-sm text-muted-foreground">Notiek datu ielāde.</p>
+          <ul id="catalog-grid" class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" hidden></ul>
+        </section>
+      </main>
 
-    main {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 40px 24px;
-      text-align: center;
-    }
+      <footer class="mt-12 border-t border-border bg-secondary">
+        <div class="mx-auto max-w-6xl px-4 py-8 text-sm text-secondary-foreground">
+          <a href="#kataloga-sakums" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-primary px-4 text-sm font-medium text-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+            <span aria-hidden="true">↑</span>
+            <span>Uz kataloga sākumu</span>
+          </a>
+        </div>
+      </footer>
+    </div>
 
-    h1 {
-      color: #1e3a8a;
-      margin-bottom: 12px;
-    }
-
-    .button {
-      display: inline-block;
-      margin-top: 24px;
-      padding: 12px 22px;
-      background: #1e3a8a;
-      color: white;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: bold;
-    }
-
-    .button:hover {
-      background: #1d4ed8;
-    }
-  </style>
-</head>
-
-<body>
-  <header>
-    <img src="assets/images/logo.jpg" alt="Logo" class="header-logo" />
-  </header>
-
-  <main>
-    <h1>Asistīvo tehnoloģiju katalogs</h1>
-    <p>
-      Katalogs paredzēts asistīvo tehnoloģiju, programmatūras, pakalpojumu un pieejamības risinājumu apkopošanai izglītības vajadzībām.
-    </p>
-
-    <a class="button" href="catalog.html">Atvērt katalogu</a>
-  </main>
-</body>
+    <div id="resource-modal" class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-foreground/50 p-4 sm:items-center" hidden>
+      <div id="resource-panel" role="dialog" aria-modal="true" aria-labelledby="resource-dialog-title" class="my-8 w-full max-w-2xl rounded-md border border-border bg-card"></div>
+    </div>
+    <noscript><p class="p-6">Lai izmantotu kataloga filtrus un kartītes, pārlūkā jābūt ieslēgtam JavaScript.</p></noscript>
+  </body>
 </html>
